@@ -1,0 +1,169 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}Orders - NXTBN Admin{% endblock %}
+
+{% block content %}
+<div class="py-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Orders</h1>
+            <p class="text-gray-600 text-sm md:text-base mt-1">Manage customer orders and fulfillment.</p>
+        </div>
+        <button class="mt-4 sm:mt-0 btn btn-secondary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span>Export</span>
+        </button>
+    </div>
+
+    <!-- Order Status Overview -->
+    <div class="dashboard-grid mb-8">
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Total Orders</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-2">1,234</h3>
+            <p class="text-xs text-gray-500 mt-2">↑ 12% vs last month</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Pending</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-warning mt-2">42</h3>
+            <p class="text-xs text-gray-500 mt-2">Awaiting processing</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Processing</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-info mt-2">28</h3>
+            <p class="text-xs text-gray-500 mt-2">Being prepared</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Completed</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-success mt-2">1,164</h3>
+            <p class="text-xs text-gray-500 mt-2">This month</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-6">
+        <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+                <input 
+                    type="search" 
+                    placeholder="Search orders by ID or customer..." 
+                    class="input w-full"
+                >
+            </div>
+            <select class="input w-full md:w-40">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            <input type="date" class="input w-full md:w-40">
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-semibold">Recent Orders</h3>
+        </div>
+        <div class="card-body overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-medium">#ORD-4821</td>
+                        <td>John Doe</td>
+                        <td>Jan 15, 2024</td>
+                        <td class="font-semibold">$249.99</td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                        <td><span class="badge badge-info">Paid</span></td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="text-primary hover:text-primary-dark" title="View">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                                <button class="text-gray-400 hover:text-gray-600" title="Print">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4H9a2 2 0 00-2 2v2a2 2 0 002 2h6a2 2 0 002-2v-2a2 2 0 00-2-2h-2"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">#ORD-4820</td>
+                        <td>Jane Smith</td>
+                        <td>Jan 14, 2024</td>
+                        <td class="font-semibold">$125.50</td>
+                        <td><span class="badge badge-info">Processing</span></td>
+                        <td><span class="badge badge-info">Paid</span></td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="text-primary hover:text-primary-dark" title="View">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                                <button class="text-gray-400 hover:text-gray-600" title="Print">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4H9a2 2 0 00-2 2v2a2 2 0 002 2h6a2 2 0 002-2v-2a2 2 0 00-2-2h-2"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">#ORD-4819</td>
+                        <td>Bob Johnson</td>
+                        <td>Jan 13, 2024</td>
+                        <td class="font-semibold">$89.99</td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="text-primary hover:text-primary-dark" title="View">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                                <button class="text-gray-400 hover:text-gray-600" title="Print">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4H9a2 2 0 00-2 2v2a2 2 0 002 2h6a2 2 0 002-2v-2a2 2 0 00-2-2h-2"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .primary { color: var(--lw-primary); }
+    .primary-dark { color: var(--lw-primary-dark); }
+    .success { color: var(--lw-success); }
+    .warning { color: var(--lw-warning); }
+    .info { color: var(--lw-accent); }
+</style>
+{% endblock %}

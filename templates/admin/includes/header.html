@@ -1,0 +1,131 @@
+<div class="flex items-center justify-between h-16 px-4 md:px-6">
+    <!-- Left side: Logo & Menu toggle -->
+    <div class="flex items-center gap-4">
+        <button id="menu-toggle" class="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors" onclick="toggleSidebar()">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+        <a href="{% url 'nxtbn_dashboard' %}" class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                N
+            </div>
+            <span class="hidden sm:inline font-bold text-lg text-gray-900">NXTBN</span>
+        </a>
+    </div>
+
+    <!-- Center: Search (hidden on mobile) -->
+    <div class="hidden md:flex flex-1 max-w-md mx-8">
+        <div class="relative w-full">
+            <input 
+                type="search" 
+                placeholder="Search products, orders..." 
+                class="w-full px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all duration-200"
+            >
+            <svg class="absolute right-3 top-2.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Right side: Notifications & User menu -->
+    <div class="flex items-center gap-2 md:gap-4">
+        <!-- Notifications (hidden on mobile) -->
+        <button class="hidden sm:p-2 hover:bg-gray-100 rounded-lg transition-colors relative" title="Notifications">
+            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+        </button>
+
+        <!-- Theme toggle (hidden on mobile) -->
+        <button class="hidden sm:p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Toggle theme" onclick="toggleTheme()">
+            <svg id="theme-icon" class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+        </button>
+
+        <!-- User Menu -->
+        <div class="relative group">
+            <button class="flex items-center gap-2 p-2 hover:bg-gray-100 rounded-lg transition-colors" onclick="toggleUserMenu()">
+                <div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center text-white text-sm font-bold">
+                    {{ user.first_name|first|default:"A" }}
+                </div>
+                <span class="hidden sm:inline text-sm font-medium text-gray-700">{{ user.first_name|default:"Admin" }}</span>
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </button>
+
+            <!-- User Dropdown Menu -->
+            <div id="user-menu" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden z-50">
+                <div class="px-4 py-3 border-b border-gray-100">
+                    <p class="text-sm font-medium text-gray-900">{{ user.get_full_name|default:user.username }}</p>
+                    <p class="text-xs text-gray-500">{{ user.email }}</p>
+                </div>
+                <a href="{% url 'account_profiles' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">Profile Settings</a>
+                <a href="{% url 'account_logout' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 border-t border-gray-100">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .from-primary { --tw-gradient-from: var(--lw-primary); }
+    .to-primary-dark { --tw-gradient-to: var(--lw-primary-dark); }
+</style>
+
+<script>
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    sidebar.classList.toggle('hidden');
+    overlay.classList.toggle('hidden');
+}
+
+function toggleUserMenu() {
+    const menu = document.getElementById('user-menu');
+    menu.classList.toggle('hidden');
+}
+
+function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.classList.contains('dark');
+    if (isDark) {
+        html.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+    } else {
+        html.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+    }
+    updateThemeIcon();
+}
+
+function updateThemeIcon() {
+    const icon = document.getElementById('theme-icon');
+    const isDark = document.documentElement.classList.contains('dark');
+    if (isDark) {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1m-16 0H1m15.657 5.657l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>';
+    } else {
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+    }
+}
+
+// Initialize theme
+document.addEventListener('DOMContentLoaded', function() {
+    const theme = localStorage.getItem('theme') || 'light';
+    if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+    }
+    updateThemeIcon();
+    
+    // Close user menu when clicking outside
+    document.addEventListener('click', function(event) {
+        const userMenu = document.getElementById('user-menu');
+        const userButton = event.target.closest('button');
+        if (!userMenu.contains(event.target) && !userButton) {
+            userMenu.classList.add('hidden');
+        }
+    });
+});
+</script>
