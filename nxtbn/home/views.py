@@ -10,14 +10,15 @@ from django.contrib.auth.decorators import login_required
 
 from django.http import HttpResponse
 from django.template.loader import engines
-from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.admin.views.decorators import staff_member_required, user_passes_test
 
 def home(request):
     return redirect(reverse('nxtbn_dashboard'))
 
+@staff_member_required
 def nxtbn_dashboard(request, *args, **kwargs):
     try:
-        return render(request, 'dashboard.html')
+        return render(request, 'admin/dashboard.html')
     except TemplateDoesNotExist:
         return render(request, 'templatefailback.html')
 

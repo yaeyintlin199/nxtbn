@@ -1,0 +1,314 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}Settings - NXTBN Admin{% endblock %}
+
+{% block content %}
+<div class="py-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Settings</h1>
+            <p class="text-gray-600 text-sm md:text-base mt-1">Manage your store configuration and integrations.</p>
+        </div>
+    </div>
+
+    <!-- Settings Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- Settings Menu -->
+        <aside class="lg:col-span-1">
+            <div class="card p-0 overflow-hidden">
+                <nav class="space-y-1 p-3">
+                    <button class="settings-nav-item active" onclick="switchSettings('general')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span>General</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="switchSettings('payment')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10a7 7 0 100 14 7 7 0 000-14z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 22h18"></path>
+                        </svg>
+                        <span>Payment</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="switchSettings('shipping')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                        </svg>
+                        <span>Shipping</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="switchSettings('email')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>Email</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="switchSettings('security')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        <span>Security</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Settings Content -->
+        <div class="lg:col-span-3">
+            <!-- General Settings -->
+            <div id="general-settings" class="settings-content">
+                <div class="card mb-6">
+                    <div class="card-header">
+                        <h3 class="text-lg font-semibold">Store Information</h3>
+                    </div>
+                    <div class="card-body space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Store Name</label>
+                                <input type="text" value="My Store" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Store URL</label>
+                                <input type="url" value="https://mystore.com" class="input">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Store Description</label>
+                            <textarea class="input" rows="4">Your store description here...</textarea>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" value="store@example.com" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                <input type="tel" value="+1 (555) 123-4567" class="input">
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button class="btn btn-secondary">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-lg font-semibold">Business Address</h3>
+                    </div>
+                    <div class="card-body space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                            <input type="text" value="123 Main Street" class="input">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+                                <input type="text" value="New York" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">State</label>
+                                <input type="text" value="NY" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">ZIP Code</label>
+                                <input type="text" value="10001" class="input">
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button class="btn btn-secondary">Cancel</button>
+                            <button class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Settings -->
+            <div id="payment-settings" class="settings-content hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-lg font-semibold">Payment Methods</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Stripe</h4>
+                                    <p class="text-sm text-gray-600">Connect payment processing</p>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Configure</button>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">PayPal</h4>
+                                    <p class="text-sm text-gray-600">Accept PayPal payments</p>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Configure</button>
+                            </div>
+                            <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Bank Transfer</h4>
+                                    <p class="text-sm text-gray-600">Direct bank payments</p>
+                                </div>
+                                <button class="btn btn-secondary btn-sm">Configure</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Settings -->
+            <div id="shipping-settings" class="settings-content hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-lg font-semibold">Shipping Methods</h3>
+                    </div>
+                    <div class="card-body space-y-4">
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                            <div>
+                                <h4 class="font-medium text-gray-900">Standard Shipping</h4>
+                                <p class="text-sm text-gray-600">5-7 business days</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="btn btn-secondary btn-sm">Edit</button>
+                                <button class="text-error hover:text-red-700">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary w-full">Add Shipping Method</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Settings -->
+            <div id="email-settings" class="settings-content hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-lg font-semibold">Email Configuration</h3>
+                    </div>
+                    <div class="card-body space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Host</label>
+                            <input type="text" value="smtp.gmail.com" class="input">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Port</label>
+                                <input type="number" value="587" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Use TLS</label>
+                                <select class="input">
+                                    <option>Yes</option>
+                                    <option>No</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" value="noreply@mystore.com" class="input">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                <input type="password" value="••••••••" class="input">
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button class="btn btn-secondary">Test Connection</button>
+                            <button class="btn btn-primary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div id="security-settings" class="settings-content hidden">
+                <div class="card mb-6">
+                    <div class="card-header">
+                        <h3 class="text-lg font-semibold">Security</h3>
+                    </div>
+                    <div class="card-body space-y-6">
+                        <div>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" checked class="w-4 h-4 rounded">
+                                <span class="text-sm font-medium text-gray-900">Enable Two-Factor Authentication</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" checked class="w-4 h-4 rounded">
+                                <span class="text-sm font-medium text-gray-900">Require Strong Passwords</span>
+                            </label>
+                        </div>
+                        <div class="pt-4 border-t border-gray-200">
+                            <button class="btn btn-secondary">Change Admin Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .settings-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-lg);
+        color: var(--lw-gray-700);
+        font-size: 0.95rem;
+        border: none;
+        background: none;
+        cursor: pointer;
+        width: 100%;
+        text-align: left;
+        transition: all 0.2s ease;
+    }
+
+    .settings-nav-item:hover {
+        background: var(--lw-gray-100);
+        color: var(--lw-primary);
+    }
+
+    .settings-nav-item.active {
+        background: linear-gradient(135deg, rgba(12, 175, 96, 0.1) 0%, rgba(12, 175, 96, 0.05) 100%);
+        color: var(--lw-primary);
+        font-weight: 600;
+    }
+
+    .settings-content.hidden {
+        display: none;
+    }
+
+    .error {
+        color: var(--lw-error);
+    }
+</style>
+
+<script>
+function switchSettings(section) {
+    // Hide all settings content
+    document.querySelectorAll('.settings-content').forEach(el => {
+        el.classList.add('hidden');
+    });
+    
+    // Show selected content
+    document.getElementById(section + '-settings').classList.remove('hidden');
+    
+    // Update active button
+    document.querySelectorAll('.settings-nav-item').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.closest('button').classList.add('active');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,246 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}Users - NXTBN Admin{% endblock %}
+
+{% block content %}
+<div class="py-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Users & Customers</h1>
+            <p class="text-gray-600 text-sm md:text-base mt-1">Manage your customer base and staff members.</p>
+        </div>
+        <button class="mt-4 sm:mt-0 btn btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>Add User</span>
+        </button>
+    </div>
+
+    <!-- User Stats -->
+    <div class="dashboard-grid mb-8">
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Total Users</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-2">2,456</h3>
+            <p class="text-xs text-gray-500 mt-2">↑ 8% vs last month</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Active Customers</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-success mt-2">1,842</h3>
+            <p class="text-xs text-gray-500 mt-2">Last 30 days</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Staff Members</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-info mt-2">12</h3>
+            <p class="text-xs text-gray-500 mt-2">Active administrators</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Inactive Users</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-warning mt-2">614</h3>
+            <p class="text-xs text-gray-500 mt-2">30+ days inactive</p>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mb-6 border-b border-gray-200">
+        <div class="flex gap-8">
+            <button class="py-4 border-b-2 border-primary text-primary font-semibold" onclick="switchTab('customers')">
+                Customers
+            </button>
+            <button class="py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-semibold" onclick="switchTab('staff')">
+                Staff Members
+            </button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-6">
+        <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+                <input 
+                    type="search" 
+                    placeholder="Search by name or email..." 
+                    class="input w-full"
+                >
+            </div>
+            <select class="input w-full md:w-40">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="suspended">Suspended</option>
+            </select>
+            <select class="input w-full md:w-40">
+                <option value="">Sort by</option>
+                <option value="recent">Most Recent</option>
+                <option value="orders">Most Orders</option>
+                <option value="spending">Highest Spending</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Customers Tab -->
+    <div id="customers-tab" class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-semibold">Customers</h3>
+        </div>
+        <div class="card-body overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Orders</th>
+                        <th>Spent</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-medium">John Doe</td>
+                        <td>john@example.com</td>
+                        <td>12</td>
+                        <td class="font-semibold">$2,499.99</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Jan 2023</td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="text-primary hover:text-primary-dark" title="View">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                                <button class="text-gray-400 hover:text-error" title="Remove">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Jane Smith</td>
+                        <td>jane@example.com</td>
+                        <td>8</td>
+                        <td class="font-semibold">$1,299.50</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Mar 2023</td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="text-primary hover:text-primary-dark" title="View">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                                <button class="text-gray-400 hover:text-error" title="Remove">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">Bob Johnson</td>
+                        <td>bob@example.com</td>
+                        <td>3</td>
+                        <td class="font-semibold">$499.99</td>
+                        <td><span class="badge badge-info">Inactive</span></td>
+                        <td>Aug 2023</td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="text-primary hover:text-primary-dark" title="View">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                </button>
+                                <button class="text-gray-400 hover:text-error" title="Remove">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Staff Tab (Hidden by default) -->
+    <div id="staff-tab" class="card hidden">
+        <div class="card-header">
+            <h3 class="text-lg font-semibold">Staff Members</h3>
+        </div>
+        <div class="card-body overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Last Active</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-medium">Admin User</td>
+                        <td>admin@example.com</td>
+                        <td><span class="badge badge-success">Administrator</span></td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td>Today</td>
+                        <td>
+                            <div class="flex gap-2">
+                                <button class="text-primary hover:text-primary-dark" title="Edit">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-7-4l7-7m0 0l-7 7m7-7v7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .primary { color: var(--lw-primary); }
+    .primary-dark { color: var(--lw-primary-dark); }
+    .success { color: var(--lw-success); }
+    .warning { color: var(--lw-warning); }
+    .info { color: var(--lw-accent); }
+</style>
+
+<script>
+function switchTab(tab) {
+    // Hide all tabs
+    document.getElementById('customers-tab').classList.add('hidden');
+    document.getElementById('staff-tab').classList.add('hidden');
+    
+    // Show selected tab
+    document.getElementById(tab + '-tab').classList.remove('hidden');
+    
+    // Update button styles
+    document.querySelectorAll('button').forEach(btn => {
+        if (btn.onclick && btn.onclick.toString().includes("switchTab")) {
+            btn.classList.remove('border-primary', 'text-primary');
+            btn.classList.add('border-transparent', 'text-gray-600');
+        }
+    });
+    
+    // Highlight active button
+    event.target.classList.remove('border-transparent', 'text-gray-600');
+    event.target.classList.add('border-primary', 'text-primary');
+}
+</script>
+{% endblock %}

@@ -1,0 +1,214 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block title %}Plugins - NXTBN Admin{% endblock %}
+
+{% block content %}
+<div class="py-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900">Plugins & Extensions</h1>
+            <p class="text-gray-600 text-sm md:text-base mt-1">Extend your store with powerful plugins.</p>
+        </div>
+        <button class="mt-4 sm:mt-0 btn btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>Add Plugin</span>
+        </button>
+    </div>
+
+    <!-- Plugin Stats -->
+    <div class="dashboard-grid mb-8">
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Active Plugins</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-primary mt-2">8</h3>
+            <p class="text-xs text-gray-500 mt-2">Installed and active</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Inactive Plugins</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-warning mt-2">3</h3>
+            <p class="text-xs text-gray-500 mt-2">Disabled or inactive</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">Available Updates</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-info mt-2">2</h3>
+            <p class="text-xs text-gray-500 mt-2">New versions available</p>
+        </div>
+        <div class="card">
+            <p class="text-gray-600 text-sm font-medium">System Health</p>
+            <h3 class="text-2xl md:text-3xl font-bold text-success mt-2">100%</h3>
+            <p class="text-xs text-gray-500 mt-2">All systems operational</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-6">
+        <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1">
+                <input 
+                    type="search" 
+                    placeholder="Search plugins..." 
+                    class="input w-full"
+                >
+            </div>
+            <select class="input w-full md:w-40">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="needs-update">Needs Update</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Plugins Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Plugin Card -->
+        <div class="card hover:shadow-lg transition-shadow">
+            <div class="mb-4 flex items-start justify-between">
+                <div class="w-12 h-12 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    P
+                </div>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Payment Gateway</h3>
+            <p class="text-sm text-gray-600 mb-4">Stripe & PayPal integration for seamless payments</p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div>
+                    <p class="text-xs text-gray-500">Version 2.1.0</p>
+                    <p class="text-xs text-gray-500">by NxtBN</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Plugin Card -->
+        <div class="card hover:shadow-lg transition-shadow">
+            <div class="mb-4 flex items-start justify-between">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    S
+                </div>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Shipping Manager</h3>
+            <p class="text-sm text-gray-600 mb-4">Multi-carrier shipping with real-time rates</p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div>
+                    <p class="text-xs text-gray-500">Version 1.8.3</p>
+                    <p class="text-xs text-gray-500">by NxtBN</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Plugin Card - Update Available -->
+        <div class="card hover:shadow-lg transition-shadow">
+            <div class="mb-4 flex items-start justify-between">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    A
+                </div>
+                <span class="badge badge-warning">Update Available</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Analytics Pro</h3>
+            <p class="text-sm text-gray-600 mb-4">Advanced analytics and reporting tools</p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div>
+                    <p class="text-xs text-gray-500">Version 1.5.2</p>
+                    <p class="text-xs text-gray-500">by Analytics Inc</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Plugin Card - Inactive -->
+        <div class="card hover:shadow-lg transition-shadow opacity-75">
+            <div class="mb-4 flex items-start justify-between">
+                <div class="w-12 h-12 bg-gradient-to-br from-gray-400 to-gray-500 rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    M
+                </div>
+                <span class="badge badge-info">Inactive</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Marketing Suite</h3>
+            <p class="text-sm text-gray-600 mb-4">Email marketing and campaigns tool</p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div>
+                    <p class="text-xs text-gray-500">Version 1.3.0</p>
+                    <p class="text-xs text-gray-500">by Marketing Co</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Plugin Card -->
+        <div class="card hover:shadow-lg transition-shadow">
+            <div class="mb-4 flex items-start justify-between">
+                <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    I
+                </div>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Inventory Manager</h3>
+            <p class="text-sm text-gray-600 mb-4">Real-time inventory tracking system</p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div>
+                    <p class="text-xs text-gray-500">Version 2.0.1</p>
+                    <p class="text-xs text-gray-500">by NxtBN</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Plugin Card -->
+        <div class="card hover:shadow-lg transition-shadow">
+            <div class="mb-4 flex items-start justify-between">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center text-white text-xl font-bold">
+                    B
+                </div>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Blog & Content</h3>
+            <p class="text-sm text-gray-600 mb-4">Powerful blogging engine for content</p>
+            <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                <div>
+                    <p class="text-xs text-gray-500">Version 1.9.2</p>
+                    <p class="text-xs text-gray-500">by NxtBN</p>
+                </div>
+                <button class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .primary { color: var(--lw-primary); }
+    .primary-dark { color: var(--lw-primary-dark); }
+    .success { color: var(--lw-success); }
+    .warning { color: var(--lw-warning); }
+    .info { color: var(--lw-accent); }
+</style>
+{% endblock %}

@@ -1,0 +1,65 @@
+<div class="flex items-center justify-around h-16 px-2">
+    <a href="{% url 'nxtbn_dashboard' %}" class="dock-item active" title="Dashboard">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 12l2-3m0 0l7-4 7 4M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9M9 21h6a2 2 0 002-2V9"></path>
+        </svg>
+        <span class="text-xs">Dashboard</span>
+    </a>
+
+    <a href="/product/dashboard/api/products/" class="dock-item" title="Products">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+        </svg>
+        <span class="text-xs">Products</span>
+    </a>
+
+    <a href="/order/dashboard/api/orders/" class="dock-item" title="Orders">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        <span class="text-xs">Orders</span>
+    </a>
+
+    <a href="/user/dashboard/api/customers/" class="dock-item" title="Users">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 4.354a4 4 0 110 5.292M15 21H3a6 6 0 016-6h6a6 6 0 016 6H9"></path>
+        </svg>
+        <span class="text-xs">Users</span>
+    </a>
+
+    <a href="/core/dashboard/api/settings/" class="dock-item" title="Settings">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+        <span class="text-xs">Settings</span>
+    </a>
+</div>
+
+<style>
+    .dock-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        padding: 0.5rem;
+        color: var(--lw-gray-600);
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        border-radius: var(--radius-lg);
+        flex: 1;
+    }
+
+    .dock-item:hover,
+    .dock-item.active {
+        color: var(--lw-primary);
+        background: rgba(12, 175, 96, 0.1);
+    }
+
+    .dock-item.active {
+        color: var(--lw-primary);
+        font-weight: 600;
+    }
+</style>
